@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphic Dev Showcase</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .spacer {
+            height: 100vh;
+        }
+
+        .scroll-section {
+            height: 500vh;
+            position: relative;
+        }
+
+        .sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 320px 1fr 1fr;
+            gap: 3rem;
+            padding: 3rem;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* Left Carousel Stack */
+        .carousel-container {
+            position: relative;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel-track {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 140px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .carousel-item:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3),
+                        0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-item.active {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2),
+                        0 8px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .carousel-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+
+        .carousel-item-number {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.3rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .carousel-item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        /* Center Content Card */
+        .content-card {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 480px;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .content-card:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.15),
+                        0 20px 70px rgba(0, 0, 0, 0.6);
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-badge {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .ai-badge:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .content-card h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .content-card .gradient-text {
+            color: #ffffff;
+        }
+
+        .content-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+
+        .content-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .content-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .meta-item h3 {
+            font-size: 1.8rem;
+            margin-top: 0.5rem;
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        /* Right Preview Card */
+        .preview-card {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 650px;
+            border-radius: 30px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+        }
+
+        .preview-card:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.2),
+                        0 25px 90px rgba(0, 0, 0, 0.7);
+        }
+
+        .preview-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .preview-card:hover img {
+            transform: scale(1.05);
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        .preview-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .preview-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .preview-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .preview-btn.primary {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .preview-btn.primary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            opacity: 0.4;
+            z-index: 100;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        @media (max-width: 1400px) {
+            .sticky-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+            }
+
+            .carousel-container {
+                height: 400px;
+            }
+
+            .preview-card {
+                height: 450px;
+            }
+
+            .content-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="spacer"></div>
+
+    <div class="scroll-section">
+        <div class="sticky-container">
+            <!-- Left: Circular Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-item" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop" alt="Frontend">
+                        <div class="carousel-item-overlay">
+                            <div class="carousel-item-number">01.</div>
+                            <div class="carousel-item-title">WEB DEV</div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop" alt="Mobile">
+                        <div class="carousel-item-overlay">
+                            <div class="carousel-item-number">02.</div>
+                            <div class="carousel-item-title">APP DEV</div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop" alt="Cloud">
+                        <div class="carousel-item-overlay">
+                            <div class="carousel-item-number">03.</div>
+                            <div class="carousel-item-title">CLOUD OPS</div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" alt="API">
+                        <div class="carousel-item-overlay">
+                            <div class="carousel-item-number">04.</div>
+                            <div class="carousel-item-title">API DESIGN</div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&h=300&fit=crop" alt="DevOps">
+                        <div class="carousel-item-overlay">
+                            <div class="carousel-item-number">05.</div>
+                            <div class="carousel-item-title">DEVOPS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Content Card -->
+            <div class="content-card" id="contentCard">
+                <div class="content-header">
+                    <div class="ai-badge">DEV STACK</div>
+                </div>
+                <h1>
+                    <span class="gradient-text">WEB DEV</span><br>
+                    <span style="font-style: italic; font-weight: 400; opacity: 0.7;">React & Next.js</span>
+                </h1>
+                <div>
+                    <div class="content-label">STACK INFO</div>
+                    <div class="content-description">
+                        Building lightning-fast web applications with React, Next.js, and TypeScript. From responsive frontends to server-side rendering, creating seamless digital experiences with cutting-edge tech.
+                    </div>
+                </div>
+                <div class="content-meta">
+                    <div class="meta-item">
+                        <div class="content-label">EXPERIENCE</div>
+                        <h3>5+ YRS</h3>
+                    </div>
+                    <div class="meta-item">
+                        <div class="content-label">PROJECTS</div>
+                        <h3>120+</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Preview Card -->
+            <div class="preview-card" id="previewCard">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=1000&fit=crop" alt="Preview">
+                <div class="preview-overlay">
+                    <button class="preview-btn">TECH STACK</button>
+                    <button class="preview-btn primary">VIEW CODE →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const projects = [
+            {
+                title: "WEB DEV",
+                subtitle: "React & Next.js",
+                description: "Building lightning-fast web applications with React, Next.js, and TypeScript. From responsive frontends to server-side rendering, creating seamless digital experiences with cutting-edge tech.",
+                year: "5+ YRS",
+                awards: "120+",
+                image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=1000&fit=crop"
+            },
+            {
+                title: "APP DEV",
+                subtitle: "iOS & Android",
+                description: "Crafting native and cross-platform mobile applications using React Native and Flutter. Delivering smooth, performant apps that users love on both iOS and Android platforms.",
+                year: "4+ YRS",
+                awards: "85+",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=1000&fit=crop"
+            },
+            {
+                title: "CLOUD OPS",
+                subtitle: "AWS & Azure",
+                description: "Architecting scalable cloud infrastructure on AWS, Azure, and GCP. Implementing CI/CD pipelines, containerization with Docker and Kubernetes, and serverless architectures for optimal performance.",
+                year: "6+ YRS",
+                awards: "200+",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=1000&fit=crop"
+            },
+            {
+                title: "API DESIGN",
+                subtitle: "REST & GraphQL",
+                description: "Designing robust RESTful and GraphQL APIs that power modern applications. Focus on security, scalability, and developer experience with comprehensive documentation and best practices.",
+                year: "5+ YRS",
+                awards: "150+",
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=1000&fit=crop"
+            },
+            {
+                title: "DEVOPS",
+                subtitle: "Automation & CI/CD",
+                description: "Streamlining development workflows with automated testing, continuous integration, and deployment pipelines. Infrastructure as code, monitoring, and rapid iteration for modern development teams.",
+                year: "4+ YRS",
+                awards: "95+",
+                image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&h=1000&fit=crop"
+            }
+        ];
+
+        const items = document.querySelectorAll('.carousel-item');
+        const totalItems = items.length;
+        const circleRadius = 200;
+        
+        let lastLockedIndex = -1;
+
+        function updateCarousel(progress) {
+            const scrollPos = progress * (totalItems - 1);
+            const targetIndex = Math.round(scrollPos);
+            
+            items.forEach((item, index) => {
+                const offset = index - scrollPos;
+                const angle = (offset / totalItems) * Math.PI * 2;
+                
+                const circleOffsetX = -300;
+                const x = Math.cos(angle) * circleRadius + circleOffsetX;
+                const y = Math.sin(angle) * circleRadius;
+                
+                const distanceFromCenter = Math.abs(offset);
+                const scale = Math.max(0.7, 1 - distanceFromCenter * 0.12);
+                const opacity = Math.max(0.25, 1 - distanceFromCenter * 0.4);
+                const zIndex = Math.round(100 - Math.abs(offset) * 10);
+                
+                const isCentered = Math.abs(offset) < 0.15;
+                const brightness = isCentered ? 1.15 : 0.65;
+                
+                if (isCentered) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+                
+                gsap.to(item, {
+                    x: x,
+                    y: y,
+                    scale: scale,
+                    opacity: opacity,
+                    zIndex: zIndex,
+                    filter: `grayscale(100%) contrast(1.1) brightness(${brightness})`,
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+            });
+
+            if (targetIndex !== lastLockedIndex && targetIndex >= 0 && targetIndex < totalItems) {
+                const distanceToLock = Math.abs(scrollPos - targetIndex);
+                if (distanceToLock < 0.2) {
+                    lastLockedIndex = targetIndex;
+                    updateContent(targetIndex);
+                }
+            }
+        }
+
+        function updateContent(index) {
+            if (index < 0 || index >= projects.length) return;
+
+            const project = projects[index];
+            const contentCard = document.getElementById('contentCard');
+            const previewCard = document.getElementById('previewCard');
+
+            gsap.to(contentCard, {
+                opacity: 0,
+                y: 20,
+                duration: 0.3,
+                ease: "power2.in",
+                onComplete: () => {
+                    contentCard.querySelector('h1 .gradient-text').textContent = project.title;
+                    contentCard.querySelector('h1 span:last-child').textContent = project.subtitle;
+                    contentCard.querySelector('.content-description').textContent = project.description;
+                    contentCard.querySelectorAll('.meta-item h3')[0].textContent = project.year;
+                    contentCard.querySelectorAll('.meta-item h3')[1].textContent = project.awards;
+
+                    gsap.to(contentCard, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                }
+            });
+
+            const previewImg = previewCard.querySelector('img');
+            gsap.to(previewImg, {
+                opacity: 0,
+                scale: 1.1,
+                duration: 0.3,
+                ease: "power2.in",
+                onComplete: () => {
+                    previewImg.src = project.image;
+                    gsap.to(previewImg, {
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                }
+            });
+        }
+
+        updateCarousel(0);
+        updateContent(0);
+
+        ScrollTrigger.create({
+            trigger: ".scroll-section",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+            onUpdate: (self) => {
+                updateCarousel(self.progress);
+            }
+        });
+
+        ScrollTrigger.create({
+            trigger: ".scroll-section",
+            start: "top center",
+            onEnter: () => gsap.to('.scroll-indicator', { opacity: 0, duration: 0.5 }),
+            onLeaveBack: () => gsap.to('.scroll-indicator', { opacity: 0.4, duration: 0.5 })
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Theme Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    /* Particle background */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    .logo {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 0;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 24px;
+      font-weight: 300;
+      opacity: 0.8;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .services-section {
+      position: relative;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .cards-container {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -10px 40px -10px rgba(255, 255, 255, 0.1);
+      will-change: transform;
+      transform: translateY(100vh);
+      background: rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-1 {
+      z-index: 4;
+      transform: translateY(0);
+    }
+
+    .card-2 {
+      z-index: 3;
+    }
+
+    .card-3 {
+      z-index: 2;
+    }
+
+    .card-4 {
+      z-index: 1;
+    }
+
+    .card-header {
+      padding: 80px 80px 40px;
+      height: 250px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card-label {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .card-title {
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 0 80px 80px;
+      display: flex;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .card-left {
+      flex: 0 0 450px;
+    }
+
+    .card-desc {
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      opacity: 0.8;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 17px;
+      line-height: 2;
+      opacity: 0.7;
+    }
+
+    .card-list li::before {
+      content: "→ ";
+      margin-right: 8px;
+      opacity: 0.5;
+    }
+
+    .card-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-visual {
+      width: 100%;
+      max-width: 700px;
+      height: 450px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(255, 255, 255, 0.05);
+    }
+
+    .scroll-indicator {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="header">
+    <button class="btn">Explore</button>
+    <div class="logo">COSMOS</div>
+    <div class="header-right">
+      <button class="btn">Menu</button>
+      <button class="btn back-btn">←</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1 class="hero-title">Explore The<br>Universe</h1>
+    <p class="hero-subtitle">Journey through the cosmos and discover the infinite possibilities of space</p>
+  </div>
+
+  <section class="services-section">
+    <div class="cards-container">
+      <div class="card card-1">
+        <div class="card-header">
+          <div class="card-label">Exploration</div>
+          <h2 class="card-title">Stellar Mapping</h2>
+        </div>
+        <div class="card-body">
+          <div class="card-left">
+            <p class="card-desc">
+              Navigate through the cosmos with precision mapping technology that reveals the secrets of distant star systems.
+            </p>
+            <ul class="card-list">
+              <li>Deep Space Research</li>
+              <li>Constellation Analysis</li>
+              <li>Celestial Navigation</li>
+              <li>Cosmic Coordinates</li>
+              <li>Stellar Classification</li>
+              <li>Galactic Mapping</li>
+              <li>Nebula Discovery</li>
+            </ul>
+          </div>
+          <div class="card-right">
+            <div class="card-visual">★ Star Map ★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-2">
+        <div class="card-header">
+          <div class="card-label">Exploration</div>
+          <h2 class="card-title">Planetary Systems</h2>
+        </div>
+        <div class="card-body">
+          <div class="card-left">
+            <p class="card-desc">
+              Discover diverse planetary systems and understand the complex dynamics of celestial bodies orbiting distant stars.
+            </p>
+            <ul class="card-list">
+              <li>Planet Classification</li>
+              <li>Orbital Mechanics</li>
+              <li>Atmospheric Analysis</li>
+              <li>Exoplanet Research</li>
+              <li>Surface Mapping</li>
+              <li>Climate Systems</li>
+              <li>Habitability Studies</li>
+            </ul>
+          </div>
+          <div class="card-right">
+            <div class="card-visual">◉ Solar System ◉</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-3">
+        <div class="card-header">
+          <div class="card-label">Exploration</div>
+          <h2 class="card-title">Space Stations</h2>
+        </div>
+        <div class="card-body">
+          <div class="card-left">
+            <p class="card-desc">
+              Advanced orbital facilities that serve as hubs for research, exploration, and humanity's expansion into the cosmos.
+            </p>
+            <ul class="card-list">
+              <li>Orbital Design</li>
+              <li>Life Support Systems</li>
+              <li>Research Laboratories</li>
+              <li>Docking Protocols</li>
+              <li>Energy Generation</li>
+              <li>Communication Arrays</li>
+              <li>Crew Operations</li>
+            </ul>
+          </div>
+          <div class="card-right">
+            <div class="card-visual">⬡ Station Hub ⬡</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-4">
+        <div class="card-header">
+          <div class="card-label">Exploration</div>
+          <h2 class="card-title">Deep Space Travel</h2>
+        </div>
+        <div class="card-body">
+          <div class="card-left">
+            <p class="card-desc">
+              Venture beyond known boundaries with advanced propulsion systems designed for interstellar journeys.
+            </p>
+            <ul class="card-list">
+              <li>Warp Drive Technology</li>
+              <li>Navigation Systems</li>
+              <li>Long-Range Scanners</li>
+              <li>Quantum Communications</li>
+              <li>Mission Planning</li>
+              <li>Resource Management</li>
+              <li>Emergency Protocols</li>
+            </ul>
+          </div>
+          <div class="card-right">
+            <div class="card-visual">✦ Spacecraft ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scroll-indicator">Scroll to explore</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 100;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const size = Math.random() * 3 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        
+        particlesContainer.appendChild(particle);
+        
+        // Animate particles
+        gsap.to(particle, {
+          y: Math.random() * 200 - 100,
+          x: Math.random() * 200 - 100,
+          duration: Math.random() * 10 + 5,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          opacity: Math.random() * 0.5 + 0.3
+        });
+      }
+    }
+    
+    createParticles();
+    
+    gsap.registerPlugin(ScrollTrigger);
+    
+    const container = document.querySelector('.cards-container');
+    const cards = gsap.utils.toArray('.card');
+    
+    // Set initial positions and z-index
+    gsap.set(cards[0], { y: 0, zIndex: 4 });
+    gsap.set(cards[1], { y: '100vh', zIndex: 3 });
+    gsap.set(cards[2], { y: '100vh', zIndex: 2 });
+    gsap.set(cards[3], { y: '100vh', zIndex: 1 });
+    
+    // Calculate scroll distance
+    const scrollPerCard = window.innerHeight;
+    const totalScrollDistance = scrollPerCard * 3;
+    
+    // Pin the container
+    ScrollTrigger.create({
+      trigger: container,
+      start: "top top",
+      end: `+=${totalScrollDistance}`,
+      pin: true,
+      pinSpacing: true,
+      anticipatePin: 1
+    });
+    
+    // Create timeline for stacking effect
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: container,
+        start: "top top",
+        end: `+=${totalScrollDistance}`,
+        scrub: 1,
+      }
+    });
+    
+    tl.to(cards[1], { 
+      y: 0,
+      duration: 1,
+      onStart: () => {
+        gsap.set(cards[1], { zIndex: 5 });
+        gsap.set(cards[0], { zIndex: 4 });
+      }
+    }, 0)
+    
+    .to(cards[2], {
+      y: 0,
+      duration: 1,
+      onStart: () => {
+        gsap.set(cards[2], { zIndex: 6 });
+        gsap.set(cards[1], { zIndex: 5 });
+        gsap.set(cards[0], { zIndex: 4 });
+      }
+    }, 1)
+    
+    .to(cards[3], {
+      y: 0,
+      duration: 1,
+      onStart: () => {
+        gsap.set(cards[3], { zIndex: 7 });
+        gsap.set(cards[2], { zIndex: 6 });
+        gsap.set(cards[1], { zIndex: 5 });
+        gsap.set(cards[0], { zIndex: 4 });
+      }
+    }, 2);
+  </script>
+</body>
+</html>
